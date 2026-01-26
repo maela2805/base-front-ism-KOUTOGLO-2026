@@ -1,0 +1,9 @@
+<p>my-rv works!</p>
+<h2>Mes rendez-vous</h2>
+
+<ul>
+  <li *ngFor="let rv of filtered">
+    {{ rv.date }} – {{ rv.type }} ({{ rv.status }})
+    <button routerLink="/patient/rv-details">Détails</button>
+  </li>
+</ul>

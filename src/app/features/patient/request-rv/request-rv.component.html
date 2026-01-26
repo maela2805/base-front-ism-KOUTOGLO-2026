@@ -1,0 +1,7 @@
+<h2>Demande de rendez-vous</h2>
+
+<form class="form" (ngSubmit)="submit()">
+  <input type="date" [(ngModel)]="date" name="date" />
+  <textarea [(ngModel)]="motif" name="motif" placeholder="Motif"></textarea>
+  <button>Envoyer</button>
+</form>

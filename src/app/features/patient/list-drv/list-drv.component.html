@@ -1,0 +1,21 @@
+<h2>Liste des DRV</h2>
+
+<div class="filters">
+  <select (change)="status = $any($event.target).value">
+    <option value="">Statut</option>
+    <option>Disponible</option>
+    <option>Indisponible</option>
+  </select>
+
+  <select (change)="type = $any($event.target).value">
+    <option value="">Type</option>
+    <option>Cardiologue</option>
+    <option>Généraliste</option>
+  </select>
+</div>
+
+<ul>
+  <li *ngFor="let d of filtered">
+    {{ d.name }} – {{ d.type }} ({{ d.status }})
+  </li>
+</ul>
