@@ -1,0 +1,48 @@
+<h2> {{ title }}</h2>
+<div class="top-bar">
+  <button class="primary" routerLink="/private/request-rv">
+    + Nouveau rendez-vous
+  </button>
+</div>
+
+<div class="filters">
+  <select (change)="selectedSpecialite = $any($event.target).value">
+    <option value="">Toutes les spécialités</option>
+    <option>Cardiologie</option>
+    <option>Généraliste</option>
+  </select>
+
+  <select (change)="selectedStatus = $any($event.target).value">
+    <option value="">Tous les statuts</option>
+    <option>Confirmé</option>
+    <option>En attente</option>
+    <option>Annulé</option>
+  </select>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Spécialité</th>
+      <th>Date demande
+      </th>
+      <th>Heure</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let drv of filteredDrv">
+      <td>{{ drv.id }}</td>
+      <td>{{ drv.specialite }}</td>
+      <td>{{ drv.dateDemande }}</td>
+      <td>{{ drv.heure }}</td>
+      <td>{{ drv.statut }}</td>
+      <td>
+        <button>Voir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
