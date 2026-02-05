@@ -2,6 +2,9 @@
 
 <form class="form" (ngSubmit)="submit()">
   <input [(ngModel)]="patient.name" name="name" placeholder="Nom complet" />
+  <input [(ngModel)]="patient.telephone" name="telephone" type="tel" placeholder="Téléphone" />
+  <input [(ngModel)]="patient.adresse" name="adresse" type="text" placeholder="Adresse" />
+  <input [(ngModel)]="patient.antecedent" name="antecedent" type="text" placeholder="Antécédents médicaux" />
   <input [(ngModel)]="patient.email" name="email" type="email" placeholder="Email" />
   <input [(ngModel)]="patient.password" name="password" type="password" placeholder="Mot de passe" />
   <input [(ngModel)]="patient.confirmPassword" name="confirmPassword" type="password" placeholder="Confirmation" />

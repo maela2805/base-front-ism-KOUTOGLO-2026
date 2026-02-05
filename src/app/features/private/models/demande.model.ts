@@ -1,17 +1,31 @@
-export enum StatutDemandeModel{
-    EN_ATTENTE = 'En attente',
-    ACCEPTER = 'Acceptée',
-    REFUSER =  'Refusée'
-}
-export enum SpecialiteDemandeModel{
-    CARDIOLOGIE = 'Cardiologie',
-    OPHTALMOLOGIE = 'Ophtalmologie',
-    GENERALISTE =  'Généraliste'
-}
+export type SpecialiteDemandeModel =
+    | 'Cardiologie'
+    | 'Ophtalmologie'
+    | 'Généraliste'
+
+export type StatutDemandeModel =
+    | 'En attente'
+    | 'Acceptée'
+    | 'Refusée'
+
 export interface DemandeListeRVModel{
     id: number;
     specialite : SpecialiteDemandeModel,
     dateDemande: string;
     statut: StatutDemandeModel;
     heure: string;
+}
+export interface DemandeRVFilterModel{
+    size?: number;
+    page?: number;
+    specialite: SpecialiteDemandeModel|'';
+    statut: StatutDemandeModel;
+}
+export interface DemandeListeResponse{
+    data : DemandeListeRVModel[];
+    totalPages:number;
+    currentPgaes:number;
+    totalItems: number;
+    pages: number[];
+    size: number;
 }

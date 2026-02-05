@@ -12,6 +12,9 @@ import { FormsModule } from '@angular/forms';
 export class CreateAccountComponent {
   patient = {
     name: '',
+    telephone: '',
+    adresse: '',
+    antecedent: '',
     email: '',
     password: '',
     confirmPassword: ''

@@ -4,19 +4,20 @@
     + Nouveau rendez-vous
   </button>
 </div>
-
 <div class="filters">
-  <select (change)="selectedSpecialite = $any($event.target).value">
+  <select class="form-select" [(ngModel)]="filter.specialite" (change)="onFilterSpecialiteChange()"
+    id="filterSpecialite">
     <option value="">Toutes les spécialités</option>
-    <option>Cardiologie</option>
-    <option>Généraliste</option>
+    <option value="Cardiologie">Cardiologie</option>
+    <option value="Généraliste">Généraliste</option>
+    <option value="Ophtalmologie">Ophtalmologie</option>
   </select>
 
-  <select (change)="selectedStatus = $any($event.target).value">
+  <select class="form-select" [(ngModel)]="filter.statut" (change)="onFilterStatusChange()" id="filterStatus">
     <option value="">Tous les statuts</option>
-    <option>Confirmé</option>
-    <option>En attente</option>
-    <option>Annulé</option>
+    <option value="Acceptée">Acceptée</option>
+    <option value="En attente">En attente</option>
+    <option value="Refusée">Refusée</option>
   </select>
 </div>
 
@@ -32,17 +33,44 @@
       <th>Actions</th>
     </tr>
   </thead>
-
   <tbody>
-    <tr *ngFor="let drv of filteredDrv">
+    @for (drv of drvListResponse?.data; track drv.id) {
+    <tr>
       <td>{{ drv.id }}</td>
       <td>{{ drv.specialite }}</td>
       <td>{{ drv.dateDemande }}</td>
       <td>{{ drv.heure }}</td>
-      <td>{{ drv.statut }}</td>
+
       <td>
-        <button>Voir</button>
+        @if(drv.statut == 'Acceptée'){
+        <span class="badge bg-success">{{ drv.statut }}</span>
+        }
+        @else if(drv.statut == 'En attente'){
+        <span class="badge bg-secondary">{{ drv.statut }}</span>
+        }@else if (drv.statut == 'Refusée'){
+        <span class="badge bg-danger">{{ drv.statut }}</span>
+        }
+      </td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary">Voir</button>
       </td>
     </tr>
+    }
+
   </tbody>
 </table>
+<nav class="d-flex justify-content-center mt-3">
+  <ul class="pagination">
+    <li class="page-item disabled">
+      <a class="page-link">Précédent</a>
+    </li>
+    @for (indexPage of drvListResponse?.pages; track indexPage) {
+    <li class="page-item active" [class.active]="indexPage === drvListResponse?.currentPgaes">
+      <a class="page-link" href="#">{{indexPage}}</a>
+    </li>
+    }
+    <li class="page-item">
+      <a class="page-link">Suivant</a>
+    </li>
+  </ul>
+</nav>
