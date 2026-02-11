@@ -5,7 +5,9 @@
   </button>
 </div>
 <div class="filters">
-  <select class="form-select" [(ngModel)]="filter.specialite" (change)="onFilterSpecialiteChange()"
+  <select class="form-select" 
+  [(ngModel)]="filter.specialite" 
+  (change)="onFilterStatusAndSpecialiteChange()"
     id="filterSpecialite">
     <option value="">Toutes les spécialités</option>
     <option value="Cardiologie">Cardiologie</option>
@@ -13,7 +15,9 @@
     <option value="Ophtalmologie">Ophtalmologie</option>
   </select>
 
-  <select class="form-select" [(ngModel)]="filter.statut" (change)="onFilterStatusChange()" id="filterStatus">
+  <select class="form-select" 
+  [(ngModel)]="filter.statut" 
+  (change)="onFilterStatusAndSpecialiteChange()" id="filterStatus">
     <option value="">Tous les statuts</option>
     <option value="Acceptée">Acceptée</option>
     <option value="En attente">En attente</option>
@@ -41,15 +45,11 @@
       <td>{{ drv.dateDemande }}</td>
       <td>{{ drv.heure }}</td>
 
-      <td>
-        @if(drv.statut == 'Acceptée'){
-        <span class="badge bg-success">{{ drv.statut }}</span>
-        }
-        @else if(drv.statut == 'En attente'){
-        <span class="badge bg-secondary">{{ drv.statut }}</span>
-        }@else if (drv.statut == 'Refusée'){
-        <span class="badge bg-danger">{{ drv.statut }}</span>
-        }
+      <td [ngSwitch]="drv.statut">
+            <span *ngSwitchCase="'Acceptée'" class="badge bg-success">{{ drv.statut }}</span>
+            <span *ngSwitchCase="'En attente'" class="badge bg-warning">{{ drv.statut }}</span>
+            <span *ngSwitchCase="'Refusée'" class="badge bg-danger">{{ drv.statut }}</span>
+            <span *ngSwitchDefault class="badge bg-secondary">{{ drv.statut }}</span>
       </td>
       <td>
         <button class="btn btn-sm btn-outline-primary">Voir</button>
@@ -61,15 +61,15 @@
 </table>
 <nav class="d-flex justify-content-center mt-3">
   <ul class="pagination">
-    <li class="page-item disabled">
+    <li class="page-item  " [class.disabled]="desactivePrecedent">
       <a class="page-link">Précédent</a>
     </li>
-    @for (indexPage of drvListResponse?.pages; track indexPage) {
-    <li class="page-item active" [class.active]="indexPage === drvListResponse?.currentPgaes">
-      <a class="page-link" href="#">{{indexPage}}</a>
+    @for (page of drvListResponse?.pages; track page) {
+    <li class="page-item active" [class.active]="page === drvListResponse?.currentPages">
+      <button class="page-link"  href="#" (click)="onPaginate(page)">{{ page }}</button>
     </li>
     }
-    <li class="page-item">
+    <li class="page-item" [class.disabled]="desactiveSuivant">
       <a class="page-link">Suivant</a>
     </li>
   </ul>

@@ -8,6 +8,7 @@ import { RvDetailsComponent } from './features/private/rv-details/rv-details.com
 import { MedicalRecordComponent } from './features/patient/medical-record/medical-record.component';
 import { PublicComponent } from './features/public/public.component';
 import { PrivateComponent } from './features/private/private.component';
+import { isConnectGuard } from './core/guards/is-connect.guard';
 
 export const routes: Routes = [
 
@@ -34,6 +35,8 @@ export const routes: Routes = [
   {
     path: 'private',
     component: PrivateComponent,
+    canActivate: [isConnectGuard],
+    canActivateChild: [isConnectGuard],
     children: [
       { 
         path: '', 

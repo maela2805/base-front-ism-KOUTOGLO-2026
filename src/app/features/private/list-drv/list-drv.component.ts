@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DemandeListeResponse, DemandeListeRVModel, DemandeRVFilterModel} from '../models/demande.model';
@@ -14,16 +14,18 @@ import { environment } from '../../../../environments/environment.development';
   templateUrl: './list-drv.component.html',
   styleUrls: ['./list-drv.component.scss']
 })
-export class ListDrvComponent implements OnInit{
+export class ListDrvComponent implements OnInit,OnDestroy{
   title: string = "Liste des demandes de rendez-vous";
   drvListResponse?:DemandeListeResponse;
   filter:DemandeRVFilterModel = {
     specialite: '',
     statut: 'En attente',
-
   }
   constructor(private demandeService: DemandeService){
     
+  }
+  ngOnDestroy(): void {
+     alert('ListDemandeComponent detruit');
   }
   ngOnInit(): void{
     this.loadDemandes();
@@ -32,12 +34,19 @@ export class ListDrvComponent implements OnInit{
   private loadDemandes():void{
     this.drvListResponse = this.demandeService.getDemandesRV(this.filter);
   }
-  onFilterStatusChange():void {
+  onFilterStatusAndSpecialiteChange():void {
     this.loadDemandes();
   }
 
-  onFilterSpecialiteChange():void {
+  onPaginate(page :number):void{
+    this.filter.page = page;
     this.loadDemandes();
   }
   
+  get desactivePrecedent(): boolean{
+    return !(this.drvListResponse!=undefined && this.drvListResponse.currentPages > 1)
+  }
+  get desactiveSuivant():boolean{
+    return !(this.drvListResponse!=undefined && this.drvListResponse.currentPages < this.drvListResponse.totalPages)
+  }
 }

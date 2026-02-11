@@ -1,44 +1,39 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, JsonPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { SecurityService } from 'src/app/core/services/security.service';
+import { UserLoginRequest, UserLoginResponse } from 'src/app/core/models/user.model';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,JsonPipe],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
 
-  credentials = {
+
+  userLogin:UserLoginRequest = {
     email: '',
     password: ''
-  };
+  }
+  constructor(private securityService: SecurityService, private router:Router) {
 
-  errorMessage = '';
+  }
+  onLogin(): void{
+    const loginResult = this.securityService.Login(this.userLogin);
+    console.log('Login attempted with', this.userLogin);
+    if (loginResult!=null) {
+      this.router.navigate(['/private/list-drv']);
+    }else {
+      console.log('login failed');
+    }
+  }
 
-  constructor(private router: Router) {}
-
-  // login() {
-  //   if (!this.credentials.email || !this.credentials.password) {
-  //     this.errorMessage = 'Veuillez remplir tous les champs';
-  //     return;
-  //   }
-
-  //   if (
-  //     this.credentials.email === 'patient@test.com' &&
-  //     this.credentials.password === '1234'
-  //   ) {
-  //     this.router.navigate(['/patient/drv']);
-  //   } else {
-  //     this.errorMessage = 'Email ou mot de passe incorrect';
-  //   }
-  // }
-  login() {
-  console.log('CLICK LOGIN');
-  this.router.navigate(['/private/list-drv']);
+  
+  
 }
 
-}
+

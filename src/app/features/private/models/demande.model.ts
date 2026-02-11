@@ -24,7 +24,7 @@ export interface DemandeRVFilterModel{
 export interface DemandeListeResponse{
     data : DemandeListeRVModel[];
     totalPages:number;
-    currentPgaes:number;
+    currentPages:number;
     totalItems: number;
     pages: number[];
     size: number;
