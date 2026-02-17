@@ -1,12 +1,103 @@
-<h2>Créer un compte</h2>
+<div class="page-container">
 
-<form class="form" (ngSubmit)="submit()">
-  <input [(ngModel)]="patient.name" name="name" placeholder="Nom complet" />
-  <input [(ngModel)]="patient.telephone" name="telephone" type="tel" placeholder="Téléphone" />
-  <input [(ngModel)]="patient.adresse" name="adresse" type="text" placeholder="Adresse" />
-  <input [(ngModel)]="patient.antecedent" name="antecedent" type="text" placeholder="Antécédents médicaux" />
-  <input [(ngModel)]="patient.email" name="email" type="email" placeholder="Email" />
-  <input [(ngModel)]="patient.password" name="password" type="password" placeholder="Mot de passe" />
-  <input [(ngModel)]="patient.confirmPassword" name="confirmPassword" type="password" placeholder="Confirmation" />
-  <button type="submit">Créer le compte</button>
-</form>
+  <h2 class="page-title">Créer un compte</h2>
+
+  <div class="layout">
+    <div class="form-card">
+      <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+        <div class="row">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input name="name" class="form-control" placeholder="Nom complet"
+            formControlName="name"
+            [ngClass]="
+                {
+                  'is-invalid': isFieldInvalid('name'),
+                  'is-valid': !isFieldInvalid('name')
+                }"/>
+            @if (isFieldInvalid('name')) {
+            @if (f['name'].errors?.['required']) {
+            <div class="text-danger small ">Le nom complet est requis.</div>
+            }
+            @if (f['name'].errors?.['minlength']) {
+            <div class="text-danger small ">Le nom complet doit contenir au moins 5 caractères.</div>
+            }
+            }
+          </div>
+
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input name="telephone" type="tel" class="form-control" placeholder="+221..." [ngClass]="
+                {
+                  'is-invalid': isFieldInvalid('telephone'),
+                  'is-valid': !isFieldInvalid('telephone')
+                }
+              " />
+            @if (isFieldInvalid('telephone')) {
+            @if (f['telephone'].errors?.['required']) {
+            <div class="text-danger small ">Le téléphone est requis.</div>
+            }
+            @if (f['telephone'].errors?.['minlength']) {
+            <div class="text-danger small ">Le téléphone doit contenir au moins 10 caractères.</div>
+            }
+            }
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Adresse</label>
+          <input name="adresse" type="text" class="form-control" placeholder="Rue, Ville" />
+
+        </div>
+
+        <div class="form-group full">
+          <label>Antécédents médicaux</label>
+          <textarea name="antecedent" rows="3" class="form-control"
+            placeholder="Allergies, maladies chroniques..."></textarea>
+
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Email</label>
+            <input name="email" type="email" class="form-control" placeholder="email@email.com" />
+
+          </div>
+
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <input name="password" type="password" class="form-control" placeholder="********" />
+
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Confirmation mot de passe</label>
+          <input name="confirmPassword" type="password" class="form-control" placeholder="********" />
+          formControlName="confirmPassword"
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary" [disabled]="patientForm.invalid">
+            Créer le compte
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="info-card">
+      <h4>Informations</h4>
+      <p>Veuillez remplir correctement tous les champs.</p>
+
+      <ul>
+        <li>Nom complet requis</li>
+        <li>Téléphone valide</li>
+        <li>Email unique</li>
+        <li>Mot de passe sécurisé</li>
+      </ul>
+    </div>
+
+  </div>
+</div>

@@ -1,27 +1,55 @@
 <div class="login-container">
   <h2>Connexion</h2>
 
-  <form #loginForm="ngForm" (ngSubmit)="onLogin()" class="login-form">
-  {{ userLogin | json }}
+  <form #formCtrl="ngForm" (ngSubmit)="onLogin(formCtrl)" class="login-form">
 
-  <input
+    <input
     type="email"
-    placeholder="Email"
-    [(ngModel)]="userLogin.email"
-    name="email"
+    placeholder="Email" 
+    #emailCtrl="ngModel" 
+    [(ngModel)]="userLogin.email" 
+    name="email" 
     required
-  />
+    minlength="6"
+    [ngClass]="{
+      'is-invalid': isFieldInvalid('email', formCtrl),
+      'is-valid':!isFieldInvalid('email', formCtrl) && emailCtrl.dirty
+    }"
+    />
 
-  <input
-    type="password"
-    placeholder="Mot de passe"
+    @if(isFieldInvalid('email', formCtrl)) {
+      @if (emailCtrl.errors?.['required']) {
+      <div class="text-danger small mt-1">Le login est requis.</div>
+      }
+    }
+    <input 
+    type="password" 
+    placeholder="Mot de passe" 
+    #passwordCtrl="ngModel" 
     [(ngModel)]="userLogin.password"
-    name="password"
-    required
-  />
+    name="password" 
+    required minlength="6"
+    [ngClass]="{
+      'is-invalid': isFieldInvalid('password', formCtrl),
+      'is-valid':!isFieldInvalid('password', formCtrl)
+    }"
+    />
 
-  <button type="submit" (click)="onLogin()">Se connecter</button>
-</form>
+    @if(isFieldInvalid('password', formCtrl)) {
+    @if (passwordCtrl.errors?.['required']) {
+    <div class="text-danger small mt-1">Le mot de passe est requis.</div>
+    }
+    @else if (passwordCtrl.errors?.['minlength']) {
+    <div class="text-danger small mt-1">Minimum 6 caractères.</div>
+    }
+    }
+
+    <button type="submit" [disabled]="formCtrl.invalid">
+      Se connecter
+    </button>
+
+  </form>
+
 
 
 </div>
