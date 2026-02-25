@@ -1,0 +1,68 @@
+.dashboard {
+  padding: 30px;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.blue { border-left: 4px solid #1976d2; }
+.green { border-left: 4px solid #2e7d32; }
+.teal { border-left: 4px solid #009688; }
+.red { border-left: 4px solid #d32f2f; }
+
+.next-rv .rv-content {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.date-box {
+  background: #e3f2fd;
+  padding: 15px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.actions button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1976d2;
+  color: white;
+}
+
+.actions button:hover {
+  background: #125aa0;
+}

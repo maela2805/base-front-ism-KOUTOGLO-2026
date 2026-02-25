@@ -45,12 +45,8 @@
       <td>{{ drv.dateDemande }}</td>
       <td>{{ drv.heure }}</td>
 
-      <td [ngSwitch]="drv.statut">
-            <span *ngSwitchCase="'Acceptée'" class="badge bg-success">{{ drv.statut }}</span>
-            <span *ngSwitchCase="'En attente'" class="badge bg-warning">{{ drv.statut }}</span>
-            <span *ngSwitchCase="'Refusée'" class="badge bg-danger">{{ drv.statut }}</span>
-            <span *ngSwitchDefault class="badge bg-secondary">{{ drv.statut }}</span>
-      </td>
+      <td> <app-badge [statut]="drv.statut"></app-badge></td>
+      
       <td>
         <button class="btn btn-sm btn-outline-primary">Voir</button>
       </td>

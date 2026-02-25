@@ -1,0 +1,62 @@
+<div class="dashboard">
+
+  <h2>Tableau de bord</h2>
+
+  <div class="stats-grid">
+
+    <div class="card blue">
+      <h4>Demandes RV</h4>
+      <div class="number">{{ stats.demandes }}</div>
+      <small>{{ stats.enAttente }} en attente</small>
+    </div>
+
+    <div class="card green">
+      <h4>RV Acceptés</h4>
+      <div class="number">{{ stats.acceptes }}</div>
+      <small>Confirmés</small>
+    </div>
+
+    <div class="card teal">
+      <h4>RV Réalisés</h4>
+      <div class="number">{{ stats.realises }}</div>
+      <small>Complétés</small>
+    </div>
+
+    <div class="card red">
+      <h4>RV Annulés</h4>
+      <div class="number">{{ stats.annules }}</div>
+      <small>Annulés</small>
+    </div>
+
+  </div>
+
+  <div class="bottom-grid">
+
+    <div class="card next-rv">
+      <h4>Prochain RV</h4>
+
+      <div class="rv-content">
+        <div class="date-box">
+          {{ prochainRV.date }}
+        </div>
+
+        <div>
+          <strong>{{ prochainRV.specialite }}</strong><br>
+          {{ prochainRV.medecin }}<br>
+          {{ prochainRV.heure }} - {{ prochainRV.statut }}
+        </div>
+      </div>
+    </div>
+
+    <div class="card actions">
+      <h4>Actions Rapides</h4>
+
+      <button routerLink="/private/request-rv">Nouvelle Demande RV</button>
+      <button routerLink="/private/create-patient">Créer un Patient</button>
+      <button routerLink="/private/list-patients">Voir mes Patients</button>
+
+    </div>
+
+  </div>
+
+</div>

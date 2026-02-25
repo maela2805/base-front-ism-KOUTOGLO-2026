@@ -1,7 +1,89 @@
-<h2>Demande de rendez-vous</h2>
 
-<form class="form" (ngSubmit)="submit()">
-  <input type="date" [(ngModel)]="date" name="date" />
-  <textarea [(ngModel)]="motif" name="motif" placeholder="Motif"></textarea>
-  <button>Envoyer</button>
-</form>
+<div class="page-container">
+
+  <h2 class="page-title">
+    📅 Demander un Rendez-vous
+  </h2>
+
+  <div class="layout">
+
+    <!-- FORM -->
+    <div class="form-card">
+
+      <form [formGroup]="rvForm" (ngSubmit)="submit()">
+
+        <!-- Patient -->
+        <div class="form-group">
+          <label>Patient</label>
+          <select formControlName="patient" class="form-control">
+            <option value="">-- Sélectionner --</option>
+            <option value="1">Jean Dupont (PAT-001)</option>
+            <option value="2">Marie Fall (PAT-002)</option>
+          </select>
+        </div>
+
+        <!-- Spécialité -->
+        <div class="form-group">
+          <label>Spécialité</label>
+          <select formControlName="specialite" class="form-control">
+            <option value="">-- Choisir spécialité --</option>
+            <option>Médecin Généraliste</option>
+            <option>Cardiologue</option>
+            <option>Dentiste</option>
+          </select>
+        </div>
+
+        <!-- Date & Heure -->
+        <div class="row">
+          <div class="form-group">
+            <label>Date du RV</label>
+            <input type="date" formControlName="date" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Heure du RV</label>
+            <input type="time" formControlName="heure" class="form-control">
+          </div>
+        </div>
+
+        <!-- Motif -->
+        <div class="form-group">
+          <label>Motif de la Consultation</label>
+          <textarea
+            rows="3"
+            formControlName="motif"
+            class="form-control"
+            placeholder="Décrivez le motif..."
+          ></textarea>
+        </div>
+
+        <!-- Statut Info -->
+        <div class="status-box">
+          ℹ️ <strong>Statut :</strong> Votre demande sera enregistrée avec le statut
+          <strong>"En attente"</strong> et examinée par le médecin.
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button type="button" class="btn-secondary">Annuler</button>
+          <button type="submit" class="btn-primary">
+            Soumettre la Demande
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- RIGHT INFO PANEL -->
+    <div class="info-card">
+      <h4>Comment cela fonctionne :</h4>
+      <ol>
+        <li>Sélectionnez un patient</li>
+        <li>Choisissez la spécialité</li>
+        <li>Définissez la date et heure</li>
+        <li>Attendez la confirmation</li>
+      </ol>
+    </div>
+
+  </div>
+</div>
