@@ -1,9 +1,15 @@
-<p>rv-details works!</p>
-<h2>Détails du rendez-vous</h2>
+<div *ngIf="rv">
 
-<p><strong>Date :</strong> 12/02/2026</p>
-<p><strong>Médecin :</strong> Dr Diallo</p>
+  <h2>Détails du rendez-vous</h2>
 
-<button routerLink="/patient/medical-record">
-  Voir dossier médical
-</button>
+  <p><strong>ID :</strong> {{ rv.id }}</p>
+
+  <p><strong>Date :</strong> {{ rv.dateDemande }}</p>
+
+  <p><strong>Heure :</strong> {{ rv.heure }}</p>
+
+  <p><strong>Spécialité :</strong> {{ rv.specialite }}</p>
+
+  <p><strong>Statut :</strong> {{ rv.statut }}</p>
+
+</div>

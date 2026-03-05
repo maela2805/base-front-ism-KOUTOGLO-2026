@@ -48,25 +48,20 @@
       <td> <app-badge [statut]="drv.statut"></app-badge></td>
       
       <td>
-        <button class="btn btn-sm btn-outline-primary">Voir</button>
+        <button
+  class="btn btn-sm btn-outline-primary"
+  [routerLink]="['/private/rv-details', drv.id]">
+  Voir
+</button>
       </td>
     </tr>
     }
 
   </tbody>
 </table>
-<nav class="d-flex justify-content-center mt-3">
-  <ul class="pagination">
-    <li class="page-item  " [class.disabled]="desactivePrecedent">
-      <a class="page-link">Précédent</a>
-    </li>
-    @for (page of drvListResponse?.pages; track page) {
-    <li class="page-item active" [class.active]="page === drvListResponse?.currentPages">
-      <button class="page-link"  href="#" (click)="onPaginate(page)">{{ page }}</button>
-    </li>
-    }
-    <li class="page-item" [class.disabled]="desactiveSuivant">
-      <a class="page-link">Suivant</a>
-    </li>
-  </ul>
-</nav>
+<app-pagination
+  [totalItems]="drvListResponse?.totalItems || 0"
+  [itemsPerPage]="drvListResponse?.size || 5"
+  [currentPage]="drvListResponse?.currentPages || 1"
+  (pageChange)="onPaginate($event)">
+</app-pagination>

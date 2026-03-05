@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { MOCK_DEMANDES } from '@mocks';
 import { DemandeListeRVModel, DemandeRVFilterModel } from '../models/demande.model';
 import { environment } from '../../../../environments/environment.development';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DemandeService {
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
   public getDemandesRV(filtre: DemandeRVFilterModel): any {
     // setTimeout(() => {
     //   console.log('appel du backend ----');
@@ -39,6 +40,15 @@ export class DemandeService {
       pages: pages,
       size: size,
     };
+  }
+  getAllDemandes() {
+  return this.http.get<any[]>('http://localhost:3000/demandes');
+ }
+ addDemande(demande: any) {
+  return this.http.post('http://localhost:3000/demandes', demande);
+  }
+  getDemandeById(id: number) {
+  return this.http.get(`http://localhost:3000/demandes/${id}`);
   }
 }
 // [...MOCK_DEMANDES] : clouner(copie)

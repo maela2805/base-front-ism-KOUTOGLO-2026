@@ -6,30 +6,26 @@
   </h2>
 
   <div class="layout">
-
-    <!-- FORM -->
     <div class="form-card">
 
       <form [formGroup]="rvForm" (ngSubmit)="submit()">
-
-        <!-- Patient -->
         <div class="form-group">
           <label>Patient</label>
           <select formControlName="patient" class="form-control">
-            <option value="">-- Sélectionner --</option>
-            <option value="1">Jean Dupont (PAT-001)</option>
-            <option value="2">Marie Fall (PAT-002)</option>
-          </select>
+          <option value="">-- Sélectionner --</option>
+          <option *ngFor="let patient of patients" [value]="patient.id">
+            {{ patient.name }}
+          </option>
+      </select>
         </div>
 
-        <!-- Spécialité -->
         <div class="form-group">
           <label>Spécialité</label>
           <select formControlName="specialite" class="form-control">
             <option value="">-- Choisir spécialité --</option>
-            <option>Médecin Généraliste</option>
-            <option>Cardiologue</option>
-            <option>Dentiste</option>
+            <option *ngFor="let spec of specialites" [value]="spec">
+              {{ spec }}
+            </option>
           </select>
         </div>
 

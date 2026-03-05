@@ -28,18 +28,21 @@
 
           <div class="form-group">
             <label>Téléphone</label>
-            <input name="telephone" type="tel" class="form-control" placeholder="+221..." [ngClass]="
-                {
-                  'is-invalid': isFieldInvalid('telephone'),
-                  'is-valid': !isFieldInvalid('telephone')
-                }
-              " />
+            <input 
+              type="tel"
+              class="form-control"
+              formControlName="telephone"
+              [ngClass]="{
+                'is-invalid': isFieldInvalid('telephone'),
+                'is-valid': !isFieldInvalid('telephone')
+              }"
+            />
             @if (isFieldInvalid('telephone')) {
             @if (f['telephone'].errors?.['required']) {
             <div class="text-danger small ">Le téléphone est requis.</div>
             }
-            @if (f['telephone'].errors?.['minlength']) {
-            <div class="text-danger small ">Le téléphone doit contenir au moins 10 caractères.</div>
+            @if (f['telephone'].errors?.['pattern']) {
+            <div class="text-danger small ">Le téléphone ne respecte pas le format demandé.</div>
             }
             }
           </div>
@@ -47,7 +50,14 @@
 
         <div class="form-group full">
           <label>Adresse</label>
-          <input name="adresse" type="text" class="form-control" placeholder="Rue, Ville" />
+          <input name="adresse" type="text" class="form-control" placeholder="Rue, Ville"
+          [ngClass]="
+                {
+                  'is-invalid': isFieldInvalid('telephone'),
+                  'is-valid': !isFieldInvalid('telephone')
+                }
+              " 
+          />
 
         </div>
 

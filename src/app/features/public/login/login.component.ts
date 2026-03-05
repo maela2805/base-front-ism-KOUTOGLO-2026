@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SecurityService } from 'src/app/core/services/security.service';
 import { UserLoginRequest, UserLoginResponse } from 'src/app/core/models/user.model';
+import { ISecurityService, SECURITY_SERVICE_TOKEN } from 'src/app/core/services/interfaces/security.interface.service';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +21,7 @@ export class LoginComponent {
     password: ''
   }
   passwordCtrl: any;
-  constructor(private securityService: SecurityService, private router: Router) {
+  constructor(@Inject(SECURITY_SERVICE_TOKEN) private securityService: ISecurityService, private router: Router) {
 
   }
 
@@ -33,7 +34,7 @@ export class LoginComponent {
     const loginResult = this.securityService.Login(this.userLogin);
     console.log('Login attempted with', this.userLogin);
     if (loginResult != null) {
-      this.router.navigate(['/private/list-drv']);
+      this.router.navigate(['/private/dashboard']);
     } else {
       console.log('login failed');
     }

@@ -16,7 +16,7 @@ export class CreateAccountComponent {
   constructor(private fb:FormBuilder){
     this.patientForm = this.fb.group({
     name: ['', [Validators.required,Validators.minLength(5)]],
-    telephone: ['', [Validators.required,Validators.pattern(/^[0-9+ ]+$/)]],
+    telephone: ['', [Validators.required,Validators.pattern(/^(77|78|76)[0-9]{7}$/)]],
     adresse: ['', [Validators.required]],
     antecedent: [''],
     email: ['', [Validators.required,Validators.email]],

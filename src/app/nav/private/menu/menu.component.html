@@ -1,6 +1,49 @@
 <nav class="menu">
-  <a routerLink="/private/list-drv" routerLinkActive="active">Lister DRV</a>
-  <a routerLink="/private/request-rv" routerLinkActive="active">Demande RV</a>
-  <a routerLink="/private/my-rv" routerLinkActive="active">Mes RV</a>
-  <a (click)="logout()" href="#">Deconnexion</a>
+
+  <!-- LIENS -->
+  <div class="menu-left">
+    <a routerLink="/private/dashboard" routerLinkActive="active">Accueil</a>
+    <a routerLink="/private/list-drv" routerLinkActive="active">Lister DRV</a>
+    <a routerLink="/private/request-rv" routerLinkActive="active">Demande RV</a>
+  </div>
+
+  <!-- UTILISATEUR -->
+  <div class="menu-right">
+
+    <div class="user-button" (click)="toggleDropdown()">
+
+      <span class="icon">👤</span>
+
+      <span class="username">
+        {{ currentUser?.user?.role }}
+      </span>
+
+      <span class="arrow">
+        ▼
+      </span>
+
+    </div>
+
+    <!-- MENU DEROUlant -->
+    <div class="dropdown" *ngIf="isDropdownOpen">
+
+      <div class="user-info">
+        <strong>{{ currentUser?.user?.fullName }}</strong><br>
+        <small>{{ currentUser?.user?.email }}</small>
+      </div>
+
+      <hr>
+
+      <button routerLink="/private/profile">
+        Mes informations
+      </button>
+
+      <button (click)="logout()">
+        Déconnexion
+      </button>
+
+    </div>
+
+  </div>
+
 </nav>
